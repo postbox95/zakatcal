@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zakat Calculator - Bangladesh</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .calculator {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    h1 { text-align: center; margin-bottom: 20px; }
+    label { display: block; margin: 10px 0 5px; }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #ff6b6b;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #ff4757; }
+    .result {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+    .inspire {
+      margin-top: 15px;
+      font-size: 1rem;
+      color: #ffd700;
+      background: rgba(255,255,255,0.1);
+      padding: 12px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h1>Zakat Calculator (BDT)</h1>
+    
+    <label>Cash & Bank Balance (BDT):</label>
+    <input type="number" id="cash" placeholder="Enter amount">
+
+    <label>Gold Value (BDT):</label>
+    <input type="number" id="gold" placeholder="Enter amount">
+
+    <label>Silver Value (BDT):</label>
+    <input type="number" id="silver" placeholder="Enter amount">
+
+    <label>Investments (BDT):</label>
+    <input type="number" id="investments" placeholder="Enter amount">
+
+    <label>Business Inventory (BDT):</label>
+    <input type="number" id="inventory" placeholder="Enter amount">
+
+    <label>Receivables (BDT):</label>
+    <input type="number" id="receivables" placeholder="Enter amount">
+
+    <label>Liabilities/Debts (BDT):</label>
+    <input type="number" id="liabilities" placeholder="Enter amount">
+
+    <hr>
+    <label>Current Gold Price per Gram (BDT):</label>
+    <input type="number" id="goldPrice" placeholder="e.g. 21345">
+
+    <button onclick="calculateZakat()">Calculate Zakat</button>
+
+    <div class="result" id="result"></div>
+    <div class="inspire" id="inspire"></div>
+  </div>
+
+  <script>
+    function calculateZakat() {
+      const cash = parseFloat(document.getElementById("cash").value) || 0;
+      const gold = parseFloat(document.getElementById("gold").value) || 0;
+      const silver = parseFloat(document.getElementById("silver").value) || 0;
+      const investments = parseFloat(document.getElementById("investments").value) || 0;
+      const inventory = parseFloat(document.getElementById("inventory").value) || 0;
+      const receivables = parseFloat(document.getElementById("receivables").value) || 0;
+      const liabilities = parseFloat(document.getElementById("liabilities").value) || 0;
+      const goldPrice = parseFloat(document.getElementById("goldPrice").value) || 0;
+
+      const totalAssets = cash + gold + silver + investments + inventory + receivables;
+      const netWealth = totalAssets - liabilities;
+
+      // Nisab threshold = 85g gold × current gold price
+      const nisab = goldPrice * 85;
+
+      let zakat = 0;
+      if (netWealth >= nisab) {
+        zakat = netWealth * 0.025;
+        const monthly = zakat / 12;
+        document.getElementById("result").innerHTML = 
+          `✅ Your net zakatable wealth: <b>${netWealth.toLocaleString()} BDT</b><br>
+           📊 Nisab threshold (85g gold): <b>${nisab.toLocaleString()} BDT</b><br>
+           💰 Zakat due (2.5%): <b>${zakat.toLocaleString()} BDT</b><br>
+           📅 Suggested monthly giving: <b>${monthly.toLocaleString()} BDT</b>`;
+        document.getElementById("inspire").innerHTML = 
+          "🌱 Zakat is a blessing, not a burden. By giving a small amount each month, you make it easier for yourself and bring continuous benefit to others throughout the year.";
+      } else {
+        document.getElementById("result").innerHTML = 
+          `ℹ️ Your net wealth is <b>${netWealth.toLocaleString()} BDT</b>, below the Nisab (${nisab.toLocaleString()} BDT).<br>
+           No Zakat is due.`;
+        document.getElementById("inspire").innerHTML = "";
+      }
+    }
+  </script>
+</body>
+</html>
